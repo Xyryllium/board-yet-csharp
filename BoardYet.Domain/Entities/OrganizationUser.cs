@@ -1,0 +1,13 @@
+﻿namespace BoardYet.Domain.Entities;
+
+public class OrganizationUser
+{
+    public int UserId { get; set; }
+    public int OrganizationId { get; set; }
+    public string Role { get; set; } = "member";
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+
+    public User User { get; set; } = null!;
+    public Organization Organization { get; set; } = null!;
+}
