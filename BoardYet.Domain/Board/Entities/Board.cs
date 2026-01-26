@@ -1,4 +1,4 @@
-﻿namespace BoardYet.Domain.Entities;
+﻿namespace BoardYet.Domain.Board.Entities;
 
 public class Board
 {

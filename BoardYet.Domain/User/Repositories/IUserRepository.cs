@@ -1,6 +1,6 @@
-﻿using BoardYet.Domain.Entities;
+﻿using BoardYet.Domain.User.Entities;
 
-namespace BoardYet.Domain.Interfaces;
+namespace BoardYet.Domain.User.Repositories;
 
 public interface IUserRepository
 {

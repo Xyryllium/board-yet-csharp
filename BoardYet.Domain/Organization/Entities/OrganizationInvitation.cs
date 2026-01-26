@@ -1,4 +1,4 @@
-﻿namespace BoardYet.Domain.Entities;
+﻿namespace BoardYet.Domain.Organization.Entities;
 
 public class OrganizationInvitation
 {

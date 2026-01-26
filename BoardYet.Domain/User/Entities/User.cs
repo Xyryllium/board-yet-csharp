@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
-namespace BoardYet.Domain.Entities;
+using BoardYet.Domain.Organization.Entities;
+using Microsoft.AspNetCore.Identity;
+namespace BoardYet.Domain.User.Entities;
 
 public class User : IdentityUser<int>
 {

@@ -1,6 +1,6 @@
-﻿using BoardYet.Domain.Entities;
+﻿using BoardYet.Domain.PasswordReset.Entities;
 
-namespace BoardYet.Domain.Interfaces;
+namespace BoardYet.Domain.PasswordReset.Repositories;
 
 public interface IPasswordResetRepository
 {

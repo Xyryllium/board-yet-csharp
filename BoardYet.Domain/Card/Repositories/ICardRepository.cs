@@ -1,6 +1,6 @@
-﻿using BoardYet.Domain.Entities;
+﻿using BoardYet.Domain.Card.Entities;
 
-namespace BoardYet.Domain.Interfaces;
+namespace BoardYet.Domain.Card.Repositories;
 
 public interface ICardRepository
 {

@@ -1,6 +1,6 @@
-using BoardYet.Domain.Entities;
+using BoardYet.Domain.Column.Entities;
 
-namespace BoardYet.Domain.Interfaces;
+namespace BoardYet.Domain.Column.Repositories;
 
 public interface IColumnRepository
 {
