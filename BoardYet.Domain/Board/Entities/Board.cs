@@ -1,4 +1,7 @@
-﻿namespace BoardYet.Domain.Entities;
+using OrganizationEntity = BoardYet.Domain.Organization.Entities.Organization;
+using BoardYet.Domain.Column.Entities;
+
+namespace BoardYet.Domain.Board.Entities;
 
 public class Board
 {
@@ -8,6 +11,6 @@ public class Board
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    public Organization Organization { get; set; } = null!;
+    public OrganizationEntity Organization { get; set; } = null!;
     public ICollection<BoardColumn> Columns { get; set; } = new List<BoardColumn>();
 }

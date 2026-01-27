@@ -1,4 +1,9 @@
-﻿using BoardYet.Domain.Entities;
+using BoardYet.Domain.Board.Entities;
+using BoardYet.Domain.Card.Entities;
+using BoardYet.Domain.Column.Entities;
+using BoardYet.Domain.Organization.Entities;
+using BoardYet.Domain.PasswordReset.Entities;
+using BoardYet.Domain.User.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;

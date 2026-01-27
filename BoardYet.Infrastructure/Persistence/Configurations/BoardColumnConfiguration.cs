@@ -1,4 +1,4 @@
-﻿using BoardYet.Domain.Entities;
+﻿using BoardYet.Domain.Column.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

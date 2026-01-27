@@ -1,4 +1,6 @@
-﻿namespace BoardYet.Domain.Entities;
+using UserEntity = BoardYet.Domain.User.Entities.User;
+
+namespace BoardYet.Domain.Organization.Entities;
 
 public class OrganizationUser
 {
@@ -8,6 +10,6 @@ public class OrganizationUser
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    public User User { get; set; } = null!;
+    public UserEntity User { get; set; } = null!;
     public Organization Organization { get; set; } = null!;
 }

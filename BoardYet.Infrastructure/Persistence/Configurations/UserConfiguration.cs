@@ -1,5 +1,5 @@
 ﻿
-using BoardYet.Domain.Entities;
+using BoardYet.Domain.User.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

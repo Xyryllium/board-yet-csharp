@@ -1,4 +1,8 @@
-﻿namespace BoardYet.Domain.Entities;
+﻿using BoardEntity = BoardYet.Domain.Board.Entities.Board;
+using UserEntity = BoardYet.Domain.User.Entities.User;
+
+namespace BoardYet.Domain.Organization.Entities;
+
 public class Organization
 {
     public int Id { get; set; }
@@ -9,9 +13,8 @@ public class Organization
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    // Navigation properties
-    public User Owner { get; set; } = null!;
+    public UserEntity Owner { get; set; } = null!;
     public ICollection<OrganizationUser> OrganizationUsers { get; set; } = new List<OrganizationUser>();
-    public ICollection<Board> Boards { get; set; } = new List<Board>();
+    public ICollection<BoardEntity> Boards { get; set; } = new List<BoardEntity>();
 }
 
