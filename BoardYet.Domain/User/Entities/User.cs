@@ -1,4 +1,5 @@
-using BoardYet.Domain.Organization.Entities;
+using OrganizationEntity = BoardYet.Domain.Organization.Entities.Organization;
+using OrganizationUserEntity = BoardYet.Domain.Organization.Entities.OrganizationUser;
 using Microsoft.AspNetCore.Identity;
 namespace BoardYet.Domain.User.Entities;
 
@@ -8,10 +9,10 @@ public class User : IdentityUser<int>
     public int? CurrentOrganizationId {  get; set; }
     public DateTime? EmailVerifiedAt { get; set; }
 
-    public Organization? CurrentOrganization { get; set; }
-    public ICollection<OrganizationUser> OrganizationUsers { get; set; }
-    = new List<OrganizationUser>();
-    public ICollection<Organization> OwnedOrganizations { get; set; }
-    = new List<Organization>();
+    public OrganizationEntity? CurrentOrganization { get; set; }
+    public ICollection<OrganizationUserEntity> OrganizationUsers { get; set; }
+    = new List<OrganizationUserEntity>();
+    public ICollection<OrganizationEntity> OwnedOrganizations { get; set; }
+    = new List<OrganizationEntity>();
 }
 

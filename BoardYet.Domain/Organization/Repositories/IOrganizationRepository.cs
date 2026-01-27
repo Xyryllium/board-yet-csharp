@@ -1,12 +1,12 @@
-﻿using BoardYet.Domain.Organization.Entities;
+﻿using OrganizationEntity = BoardYet.Domain.Organization.Entities.Organization;
 
 namespace BoardYet.Domain.Organization.Repositories;
 
 public interface IOrganizationRepository
 {
-    Task<Organization?> GetByIdAsync(int id);
-    Task<Organization?> GetBySubdomainAsync(string subdomain);
-    Task<Organization> CreateAsync(Organization organization);
-    Task<Organization> UpdateAsync(Organization organization);
+    Task<OrganizationEntity?> GetByIdAsync(int id);
+    Task<OrganizationEntity?> GetBySubdomainAsync(string subdomain);
+    Task<OrganizationEntity> CreateAsync(OrganizationEntity organization);
+    Task<OrganizationEntity> UpdateAsync(OrganizationEntity organization);
     Task<bool> SubdomainExistsAsync(string subdomain);
 }

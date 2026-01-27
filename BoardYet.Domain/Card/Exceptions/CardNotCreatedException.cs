@@ -4,7 +4,4 @@ public class CardNotCreatedException: Exception
 {
     public CardNotCreatedException()
         : base("Card not created") {}
-
-    public static CardNotCreatedException()
-        => new();
 }

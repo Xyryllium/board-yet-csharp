@@ -1,4 +1,7 @@
-﻿namespace BoardYet.Domain.Column.Entities;
+﻿using BoardEntity = BoardYet.Domain.Board.Entities.Board;
+using CardEntity = BoardYet.Domain.Card.Entities.Card;
+
+namespace BoardYet.Domain.Column.Entities;
 
 public class BoardColumn
 {
@@ -9,6 +12,6 @@ public class BoardColumn
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 
-    public Board Board { get; set; } = null!;
-    public ICollection<Card> Cards { get; set; } = new List<Card>();
+    public BoardEntity Board { get; set; } = null!;
+    public ICollection<CardEntity> Cards { get; set; } = new List<CardEntity>();
 }
