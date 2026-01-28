@@ -22,7 +22,7 @@ namespace BoardYet.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Board", b =>
+            modelBuilder.Entity("BoardYet.Domain.Board.Entities.Board", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,45 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("Boards");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.BoardColumn", b =>
+            modelBuilder.Entity("BoardYet.Domain.Card.Entities.Card", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ColumnId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<int>("Order")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ColumnId");
+
+                    b.ToTable("Cards");
+                });
+
+            modelBuilder.Entity("BoardYet.Domain.Column.Entities.BoardColumn", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -83,40 +121,7 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("BoardColumns");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Card", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ColumnId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ColumnId");
-
-                    b.ToTable("Cards");
-                });
-
-            modelBuilder.Entity("BoardYet.Domain.Entities.Organization", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.Organization", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -155,7 +160,7 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("Organizations");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.OrganizationInvitation", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.OrganizationInvitation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -180,6 +185,12 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Property<int>("OrganizationId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Pending");
+
                     b.Property<string>("Token")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -196,7 +207,7 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("OrganizationInvitations");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.OrganizationUser", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.OrganizationUser", b =>
                 {
                     b.Property<int>("OrganizationId")
                         .HasColumnType("integer");
@@ -224,7 +235,7 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("OrganizationUsers");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.PasswordReset", b =>
+            modelBuilder.Entity("BoardYet.Domain.PasswordReset.Entities.PasswordReset", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -260,7 +271,7 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("PasswordResets");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.User", b =>
+            modelBuilder.Entity("BoardYet.Domain.User.Entities.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -472,9 +483,9 @@ namespace BoardYet.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Board", b =>
+            modelBuilder.Entity("BoardYet.Domain.Board.Entities.Board", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.Organization", "Organization")
+                    b.HasOne("BoardYet.Domain.Organization.Entities.Organization", "Organization")
                         .WithMany("Boards")
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -483,20 +494,9 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Navigation("Organization");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.BoardColumn", b =>
+            modelBuilder.Entity("BoardYet.Domain.Card.Entities.Card", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.Board", "Board")
-                        .WithMany("Columns")
-                        .HasForeignKey("BoardId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Board");
-                });
-
-            modelBuilder.Entity("BoardYet.Domain.Entities.Card", b =>
-                {
-                    b.HasOne("BoardYet.Domain.Entities.BoardColumn", "Column")
+                    b.HasOne("BoardYet.Domain.Column.Entities.BoardColumn", "Column")
                         .WithMany("Cards")
                         .HasForeignKey("ColumnId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -505,9 +505,20 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Navigation("Column");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Organization", b =>
+            modelBuilder.Entity("BoardYet.Domain.Column.Entities.BoardColumn", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.User", "Owner")
+                    b.HasOne("BoardYet.Domain.Board.Entities.Board", "Board")
+                        .WithMany("Columns")
+                        .HasForeignKey("BoardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Board");
+                });
+
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.Organization", b =>
+                {
+                    b.HasOne("BoardYet.Domain.User.Entities.User", "Owner")
                         .WithMany("OwnedOrganizations")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -516,9 +527,9 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.OrganizationInvitation", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.OrganizationInvitation", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.Organization", "Organization")
+                    b.HasOne("BoardYet.Domain.Organization.Entities.Organization", "Organization")
                         .WithMany()
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -527,15 +538,15 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Navigation("Organization");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.OrganizationUser", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.OrganizationUser", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.Organization", "Organization")
+                    b.HasOne("BoardYet.Domain.Organization.Entities.Organization", "Organization")
                         .WithMany("OrganizationUsers")
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BoardYet.Domain.Entities.User", "User")
+                    b.HasOne("BoardYet.Domain.User.Entities.User", "User")
                         .WithMany("OrganizationUsers")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -546,9 +557,9 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.User", b =>
+            modelBuilder.Entity("BoardYet.Domain.User.Entities.User", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.Organization", "CurrentOrganization")
+                    b.HasOne("BoardYet.Domain.Organization.Entities.Organization", "CurrentOrganization")
                         .WithMany()
                         .HasForeignKey("CurrentOrganizationId")
                         .OnDelete(DeleteBehavior.SetNull);
@@ -567,7 +578,7 @@ namespace BoardYet.Infrastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.User", null)
+                    b.HasOne("BoardYet.Domain.User.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -576,7 +587,7 @@ namespace BoardYet.Infrastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.User", null)
+                    b.HasOne("BoardYet.Domain.User.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -591,7 +602,7 @@ namespace BoardYet.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BoardYet.Domain.Entities.User", null)
+                    b.HasOne("BoardYet.Domain.User.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -600,31 +611,31 @@ namespace BoardYet.Infrastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
-                    b.HasOne("BoardYet.Domain.Entities.User", null)
+                    b.HasOne("BoardYet.Domain.User.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Board", b =>
+            modelBuilder.Entity("BoardYet.Domain.Board.Entities.Board", b =>
                 {
                     b.Navigation("Columns");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.BoardColumn", b =>
+            modelBuilder.Entity("BoardYet.Domain.Column.Entities.BoardColumn", b =>
                 {
                     b.Navigation("Cards");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.Organization", b =>
+            modelBuilder.Entity("BoardYet.Domain.Organization.Entities.Organization", b =>
                 {
                     b.Navigation("Boards");
 
                     b.Navigation("OrganizationUsers");
                 });
 
-            modelBuilder.Entity("BoardYet.Domain.Entities.User", b =>
+            modelBuilder.Entity("BoardYet.Domain.User.Entities.User", b =>
                 {
                     b.Navigation("OrganizationUsers");
 

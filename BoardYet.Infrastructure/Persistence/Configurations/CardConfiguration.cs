@@ -1,4 +1,4 @@
-﻿using BoardYet.Domain.Card.Entities;
+using BoardYet.Domain.Card.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,6 +13,9 @@ public class CardConfiguration : IEntityTypeConfiguration<Card>
             .IsRequired()
             .HasMaxLength(255);
         builder.Property(c => c.Description).HasMaxLength(2000);
+        builder.Property(c => c.Order)
+            .IsRequired()
+            .HasDefaultValue(0);
         builder.Property(c => c.CreatedAt).IsRequired();
         builder.Property(c => c.UpdatedAt).IsRequired();
 
