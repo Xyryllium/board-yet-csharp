@@ -12,5 +12,4 @@ public interface IColumnRepository
     Task<BoardColumn> UpdateAsync(BoardColumn column, int organizationId);
     Task ReorderBulkAsync(List<BoardColumn> columns, int organizationId);
     Task DeleteAsync(BoardColumn column);
-    Task<bool> BoardExistsInOrganizationAsync(int boardId, int organizationId);
 }

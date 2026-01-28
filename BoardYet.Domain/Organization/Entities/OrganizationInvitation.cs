@@ -6,6 +6,7 @@ public class OrganizationInvitation
     public string Email { get; set; } = string.Empty;
     public int OrganizationId { get; set; }
     public string Token { get; set; } = string.Empty;
+    public string Status { get; set; } = "Pending";
     public DateTime CreatedAt { get; set; }
     public DateTime? ExpiresAt { get; set; }
     public DateTime? AcceptedAt { get; set; }

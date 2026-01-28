@@ -185,6 +185,12 @@ namespace BoardYet.Infrastructure.Migrations
                     b.Property<int>("OrganizationId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Pending");
+
                     b.Property<string>("Token")
                         .IsRequired()
                         .HasMaxLength(255)

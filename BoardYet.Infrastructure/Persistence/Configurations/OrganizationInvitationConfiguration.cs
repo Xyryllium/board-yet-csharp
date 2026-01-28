@@ -15,6 +15,8 @@ public class OrganizationInvitationConfiguration : IEntityTypeConfiguration<Orga
         builder.Property(oi => oi.Token)
             .IsRequired()
             .HasMaxLength(255);
+        builder.Property(oi => oi.Status)
+            .HasDefaultValue("Pending");
         builder.Property(oi => oi.CreatedAt).IsRequired();
 
         builder.HasOne(oi => oi.Organization)
